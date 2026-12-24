@@ -19,6 +19,7 @@
   --gold: #ffca31;
   --accent: #ffca31;
   --orange: #ff733e;
+  --bar-fill: #ffca31;
   --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --bar-height: 74px;
   --gap: clamp(14px,1.45vw,24px);
@@ -41,6 +42,7 @@
   --border: #c9cdd1;
   --accent: #855600;
   --orange: #c44214;
+  --bar-fill: #c08400;
 }
 * { box-sizing: border-box }
 body, h1, h2, h3, p, dl, dd, pre { margin: 0 }
@@ -155,7 +157,7 @@ h1 span { color: var(--gold) }
 /* Gallery */
 h2 { font-size: clamp(2rem,3.1vw,3.15rem); line-height: 1.12; letter-spacing: -.052em; font-weight: 685 }
 h3 { font-size: clamp(1.5rem,2vw,2rem); font-weight: 660; line-height: 1.22; letter-spacing: -.04em }
-.gallery, .evaluation, .start { padding-block: clamp(64px,6.3vw,102px); border-top: 1px solid var(--line) }
+.leaderboard, .gallery, .evaluation, .start { padding-block: clamp(64px,6.3vw,102px); border-top: 1px solid var(--line) }
 .gallery { border: none; padding-top: clamp(38px,3.55vw,60px) }
 .section-title { justify-content: space-between; gap: 10px; margin-bottom: 25px }
 .section-title h2 { font-size: clamp(1.85rem,2.55vw,2.5rem) }
@@ -179,6 +181,83 @@ h3 { font-size: clamp(1.5rem,2vw,2rem); font-weight: 660; line-height: 1.22; let
 .round-play,.overlay-play { display: inline-grid; flex: none; place-items: center; width: 32px; height: 32px; background: #10151a5e; border-radius: 50%; border: 1.5px solid #ffffffbe; transition: background .2s, color .2s }
 .round-play .icon { width: 15px; height: 15px }
 .scene:hover .round-play,.case-media:hover .overlay-play { background: var(--gold); border-color: var(--gold); color: #111 }
+
+/* Leaderboard */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.leaderboard table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.leaderboard th { text-align: left; font-weight: 600 }
+.leaderboard thead th { color: var(--muted); font-size: .86rem; font-weight: 520; letter-spacing: -.01em }
+.leaderboard small { display: block; margin-top: 5px; color: var(--muted); font-size: .86rem; font-weight: 440; letter-spacing: 0 }
+.tiers { display: flex; gap: 3px; padding: 4px; border-radius: 9px; background: var(--subtle); font-size: .92rem; font-weight: 520 }
+.tiers button { padding: 8px 17px; border-radius: 6px; color: var(--text) }
+.tiers button:hover { background: var(--bg) }
+.tiers button[aria-pressed=true] { background: var(--gold); color: #171b20 }
+.ranking thead th { padding: 0 20px 12px 0; vertical-align: bottom }
+.ranking tbody tr { border-top: 1px solid var(--line) }
+.ranking tbody tr:last-child { border-bottom: 1px solid var(--line) }
+.ranking td, .ranking tbody th { padding: 22px 20px 22px 0 }
+.ranking .rank { width: 62px; color: var(--muted); font: 600 1.05rem var(--mono) }
+.ranking .model { width: 23%; font-size: 1.14rem; font-weight: 640; letter-spacing: -.025em; white-space: nowrap }
+.ranking .share { width: 15% }
+.share strong { font-size: 1.05rem; font-weight: 560 }
+.share-label { display: none }
+.rate > div { display: flex; align-items: center; gap: 22px }
+.rate-value { position: relative; width: 82px }
+.rate-value strong { font-size: 1.32rem; font-weight: 680; letter-spacing: -.035em }
+.rate-bar { position: relative; flex: 1; height: 16px; border-radius: 4px; background: linear-gradient(var(--bar-fill) 0 0) 0 / var(--rate) 100% no-repeat var(--subtle) }
+.rate-bar::before, .rate-bar::after { content: ""; position: absolute; left: var(--low); width: calc(var(--high) - var(--low)); box-sizing: border-box }
+.rate-bar::before { top: 50%; height: 2px; transform: translateY(-50%); background: var(--ink); box-shadow: 0 0 0 1.5px var(--bg) }
+.rate-bar::after { top: 3px; bottom: 3px; border: solid var(--ink); border-width: 0 2px }
+.board-notes { display: grid; grid-template-columns: 3fr 2fr; gap: 14px 6%; margin-top: 22px }
+.board-notes p, .scenes-intro { color: var(--muted); font-size: .92rem; line-height: 1.6 }
+.board-notes strong { color: var(--ink); font-weight: 600 }
+.scenes-title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: clamp(44px,4.4vw,70px) }
+.scenes-intro { margin: 10px 0 24px }
+.heat-key { display: flex; align-items: center; gap: 3px; color: var(--muted); font-size: .86rem }
+.heat-key span { margin-right: 8px }
+.heat-key .heat { width: 26px; height: 24px; font-style: normal; font-size: .82rem }
+.heat { --level: 0%; display: grid; place-items: center; height: 34px; border-radius: 5px; font-size: .94rem; font-weight: 580; color: var(--ink); background: color-mix(in srgb, var(--gold) var(--level), var(--subtle)) }
+.heat[data-passes="0"] { color: var(--muted) }
+.heat[data-passes="1"] { --level: 14% }
+.heat[data-passes="2"] { --level: 28% }
+.heat[data-passes="3"] { --level: 44% }
+.heat[data-passes="4"] { --level: 74%; color: #101318 }
+.heat[data-passes="5"] { --level: 100%; color: #101318 }
+.by-scene { table-layout: fixed }
+.by-scene { --outer: 7px; --inner: 1px; --mid: 4px }
+.by-scene > thead th { padding: 0 0 8px; text-align: center }
+.by-scene > thead tr:first-child th { color: var(--ink); font-weight: 600 }
+.by-scene > thead th:first-child:not(.first) { width: 23%; text-align: left; vertical-align: bottom }
+.by-scene > thead #scene-tiers th { width: auto }
+.by-scene .short { display: none }
+.by-scene .first { padding-left: var(--outer); padding-right: var(--inner) }
+.by-scene .middle { padding-inline: var(--mid) }
+.by-scene .last { padding-left: var(--inner); padding-right: var(--outer) }
+.scene-row { cursor: pointer }
+.scene-row > * { border-top: 1px solid var(--line) }
+.scene-row > td { padding-block: 5px }
+.scene-row > th { padding: 5px 0 }
+.scene-row button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 34px; text-align: left; font-size: .98rem; font-weight: 560; letter-spacing: -.02em }
+.scene-row button::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 2px; border: solid var(--muted); border-width: 0 1.8px 1.8px 0; transform: rotate(-45deg); transition: transform .18s }
+.scene-row button[aria-expanded=true]::before { transform: rotate(45deg) }
+.scene-row:hover button { color: var(--accent) }
+.detail-row > td { padding: 6px 0 22px }
+.scene-detail { padding: 18px 24px; border-radius: 13px; background: var(--surface); border: 1px solid var(--line) }
+.detail-scroll { overflow-x: auto }
+.scene-detail th, .scene-detail td { padding: 9px 20px 9px 0; vertical-align: top; font-size: .9rem; line-height: 1.4 }
+.scene-detail thead th { padding-top: 0; font-size: .84rem; white-space: nowrap }
+.scene-detail tbody th { padding: 14px 0 3px }
+.scene-detail td { color: var(--text) }
+.scene-detail th:first-child, .scene-detail td:first-child { width: 16% }
+.scene-detail td:nth-child(3) { width: 45% }
+.scene-detail tbody { border-top: 1px solid var(--line) }
+.scene-detail tbody tr:last-child td { padding-bottom: 16px }
+.pips { display: flex; gap: 4px; padding-top: 4px }
+.pips i { width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid var(--muted) }
+.pips .pass { background: var(--bar-fill); border-color: var(--bar-fill) }
+.detail-links { display: flex; gap: 24px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; font-weight: 510; color: var(--text) }
+.detail-links > * { text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--muted) }
+.detail-links > :hover { color: var(--accent) }
 
 /* Episode study */
 .evaluation { background: var(--surface) }
@@ -326,7 +405,7 @@ dialog::backdrop { background: #03060bd4; backdrop-filter: blur(6px) }
   .modes { padding-top: 34px; margin-top: 34px }
   .modes dl { margin-top: 24px }
   .modes h3 { margin-bottom: 12px }
-  .gallery, .evaluation, .start { padding-block: 46px }
+  .leaderboard, .gallery, .evaluation, .start { padding-block: 46px }
   .gallery { padding-top: 30px }
   .viewer { --inset: 16px }
   .viewer-heading, .viewer-footer, .playback { padding-block: 12px; gap: 8px }
@@ -337,6 +416,36 @@ dialog::backdrop { background: #03060bd4; backdrop-filter: blur(6px) }
   pre { padding: 20px }
   footer .wrap { flex-wrap: wrap }
   footer .brand { width: 100%; margin-bottom: 8px }
+}
+@media (max-width:760px) {
+  .leaderboard .section-title { flex-wrap: wrap }
+  .tiers button { padding: 8px 13px }
+  .ranking, .ranking tbody { display: block }
+  .ranking thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .ranking tr { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 14px 0; padding: 18px 0 }
+  .ranking td, .ranking tbody th { padding: 0 }
+  .ranking .rank, .ranking .model, .ranking .share { width: auto }
+  .ranking .model { grid-column: 2 / -1 }
+  .ranking .rate { grid-column: 1 / -1 }
+  .rate > div { gap: 16px }
+  .ranking .share { grid-column: span 1 }
+  .ranking .rate + .share { grid-column: 1 / 3 }
+  .share-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .84rem }
+  .share small { display: inline; margin-left: 8px }
+  .board-notes { grid-template-columns: 100% }
+  .by-scene .long { display: none }
+  .by-scene .short { display: inline }
+  .by-scene > thead tr:first-child th { font-size: .78rem; line-height: 1.3; vertical-align: bottom }
+  .by-scene > thead th:first-child:not(.first) { width: 29% }
+  .by-scene { --outer: 4px; --inner: 0px; --mid: 2px }
+  .scene-row button { gap: 6px; font-size: .86rem; line-height: 1.2 }
+  .heat { height: 30px; font-size: .86rem }
+  .scene-detail { padding: 14px 16px }
+  .scene-detail thead th { white-space: normal; vertical-align: bottom }
+  .scene-detail th, .scene-detail td { padding-right: 10px; font-size: .84rem }
+  .scene-detail td:nth-child(3) { width: auto }
+  .pips { gap: 2px }
+  .pips i { width: 9px; height: 9px }
 }
 @media (max-width:540px) {
   :root { --gap: 12px; --pad: 5vw }
@@ -355,6 +464,9 @@ dialog::backdrop { background: #03060bd4; backdrop-filter: blur(6px) }
   .gallery-actions { gap: 4px }
 }
 @media (max-width:380px) {
+  .by-scene > thead th:first-child:not(.first) { width: 32% }
+  .scene-row button { gap: 4px; font-size: .8rem }
+  .scene-row button::before { width: 6px; height: 6px; margin: 0 1px 0 0 }
   .btn { padding-inline: 11px; font-size: .85rem }
   .btn .icon { width: 16px }
   .facts div { padding-inline: 12px }

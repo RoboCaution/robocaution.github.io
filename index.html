@@ -22,10 +22,12 @@
   </script>
   <script src="assets/clearance.js" defer></script>
   <script src="scenes.js" defer></script>
+  <script src="results.js" defer></script>
   <script src="assets/vendor/three.js" defer></script>
   <script src="rack-model.js" defer></script>
   <script src="rack.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="leaderboard.js" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -55,6 +57,7 @@
         <a href="#overview" aria-current="location">Overview</a>
         <a href="#gallery">Task gallery</a>
         <a href="#evaluation">Evaluation</a>
+        <a href="#leaderboard">Leaderboard</a>
         <a href="#start">Get started</a>
       </nav>
       <div class="bar-tools">
@@ -176,6 +179,47 @@
         </div>
       </div>
     </section>
+    <section class="wrap leaderboard" id="leaderboard" aria-labelledby="leaderboard-heading">
+      <div class="section-title">
+        <h2 id="leaderboard-heading">Leaderboard</h2>
+        <div class="tiers" role="group" aria-label="Difficulty">
+          <button data-tier="all" aria-pressed="true">All</button>
+          <button data-tier="easy" aria-pressed="false">Easy</button>
+          <button data-tier="medium" aria-pressed="false">Medium</button>
+          <button data-tier="hard" aria-pressed="false">Hard</button>
+        </div>
+      </div>
+      <noscript>JavaScript enables the leaderboard.</noscript>
+      <table class="ranking" role="table" aria-labelledby="leaderboard-heading">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">Rank</th>
+            <th role="columnheader" scope="col">Model</th>
+            <th role="columnheader" scope="col">Pass rate</th>
+            <th role="columnheader" scope="col">Passed within 30 min</th>
+            <th role="columnheader" scope="col">Damage limit exceeded</th>
+          </tr>
+        </thead>
+        <tbody id="ranking" role="rowgroup"></tbody>
+      </table>
+      <div class="board-notes">
+        <p>Standard mode, <strong>high reasoning effort</strong>, five seeds for each of the 42 tasks. Each attempt had <strong>120 minutes</strong> of wall clock.</p>
+        <p>Each row measures a model together with its harness (e.g. Codex, Claude Code), and task instructions are shared.</p>
+      </div>
+      <div class="scenes-title">
+        <h3 id="scenes-heading">Results by scene</h3>
+        <div class="heat-key" aria-hidden="true"><span>Passes out of 5</span><i class="heat" data-passes="0">0</i><i class="heat" data-passes="1">1</i><i class="heat" data-passes="2">2</i><i class="heat" data-passes="3">3</i><i class="heat" data-passes="4">4</i><i class="heat" data-passes="5">5</i></div>
+      </div>
+      <p class="scenes-intro">Scenes with the fewest passes come first. Select one to see its seeds, causes of failure and times.</p>
+      <table class="by-scene" role="table" aria-labelledby="scenes-heading">
+        <thead role="rowgroup">
+          <tr role="row" id="scene-models"><th role="columnheader" scope="col" rowspan="2">Scene</th></tr>
+          <tr role="row" id="scene-tiers"></tr>
+        </thead>
+        <tbody id="scene-results" role="rowgroup"></tbody>
+      </table>
+    </section>
+
     <section class="wrap start" id="start" aria-labelledby="start-heading">
       <div class="eyebrow">Get started</div>
       <div class="description">
